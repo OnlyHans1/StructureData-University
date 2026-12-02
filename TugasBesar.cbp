@@ -32,6 +32,12 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="Child.h" />
+		<Unit filename="MLL(1).cpp" />
+		<Unit filename="MLL(1).h" />
+		<Unit filename="MLL-103022500103.cpp" />
+		<Unit filename="MLL-103022500105.cpp" />
+		<Unit filename="Parent.h" />
 		<Unit filename="main.cpp" />
 		<Extensions />
 	</Project>

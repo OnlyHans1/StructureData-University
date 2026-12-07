@@ -1,45 +1,54 @@
 #ifndef CHILD_H_INCLUDED
 #define CHILD_H_INCLUDED
 
+#include "Parent.h"
 #include <iostream>
-#include <string>
+
 using namespace std;
 
-struct Orang {
-    string id;        
-    string jabatan;   
+typedef struct elmChild *adrChild;
+typedef struct Bawahan infotype;
+
+struct Bawahan {
+    string id;
+    string jabatan;
     string nama;
-    string gender;  
+    string gender;
     int umur;
 };
-
-typedef Orang infotype;
-
-typedef struct elmChild *adrChild;
 
 struct elmChild {
     infotype info;
     adrChild next;
 };
 
-adrChild createChild(infotype x);
-void dealokasiChild(adrChild &C);
-void dealokasiAllChild(adrChild &first);  
+adrChild createChild(string id, string jabatan, string nama, string gender, int umur);
 
-void insertFirstChild(adrChild &first, adrChild C);
-void insertLastChild(adrChild &first, adrChild C);
-void insertAfterChild(adrChild Prec, adrChild C);
+void insertFirstChild(adrParent p, adrChild q);
+void insertLastChild(adrParent p, adrChild q);
+void insertAfterChild(adrParent p, adrChild q);
 
-void deleteFirstChild(adrChild &first, adrChild &C);
-void deleteLastChild(adrChild &first, adrChild &C);
-void deleteAfterChild(adrChild Prec, adrChild &C);
+void deleteFirstChild(adrParent p, adrChild q);
+void deleteLastChild(adrParent p, adrChild q);
+void deleteAfterChild(adrParent p, adrChild q);
 
-adrChild findChild(adrChild first, string id);
+adrChild findChild(adrChild q, string id);
+
 void printInfo(infotype x);
-void printChild(adrChild first);
 
-void sortChildByAge(adrChild first, bool asc);
+void printChild(adrChild q);
 
+//Fungsi Unik
+void sortChildByAge(adrChild q, bool asc);
 
+adrParent findAtasan(ListParent L, string idChild);
+
+int pindahChild(ListParent &L, string idChild, string idParentBaru, string jabatanBaru);
+
+int promosiChild(ListParent &L, string idChild, string idParentBaru, string jabatanBaru);
+
+//Bisa sewaktu-waktu dihapus
+void dealokasiChild(adrChild q);
+void dealokasiAllChild(adrChild q);
 
 #endif // CHILD_H_INCLUDED

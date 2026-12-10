@@ -1,13 +1,16 @@
 #ifndef CHILD_H_INCLUDED
 #define CHILD_H_INCLUDED
 
-#include "Parent.h"
 #include <iostream>
 
 using namespace std;
 
+struct elmParent;
+typedef elmParent* adrParent;
+struct ListParent;
+
 typedef struct elmChild *adrChild;
-typedef struct Bawahan infotype;
+typedef struct Bawahan infotypeChild;
 
 struct Bawahan {
     string id;
@@ -18,7 +21,7 @@ struct Bawahan {
 };
 
 struct elmChild {
-    infotype info;
+    infotypeChild info;
     adrChild next;
 };
 

@@ -7,7 +7,7 @@
 using namespace std;
 
 typedef struct elmParent *adrParent;
-typedef struct Atasan infotype;
+typedef struct Atasan infotypeParent;
 
 struct Atasan {
     string id;
@@ -18,7 +18,7 @@ struct Atasan {
 };
 
 struct elmParent {
-    infotype info;
+    infotypeParent info;
     adrParent prev;
     adrParent next;
     adrChild firstChild;

@@ -10,7 +10,7 @@ void deleteAfterParent(ListParent &L, adrParent prec, adrParent p);
 void printByGender(ListParent L);
 
 void sortParentByAge(ListParent &L);
-void sortAllByAge(ListParent &L;
+void sortAllByAge(ListParent &L);
 
 void printByAgeRange(ListParent L, int minUmur, int maxUmur);
 

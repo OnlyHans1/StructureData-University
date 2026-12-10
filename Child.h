@@ -26,29 +26,23 @@ adrChild createChild(string id, string jabatan, string nama, string gender, int 
 
 void insertFirstChild(adrParent p, adrChild q);
 void insertLastChild(adrParent p, adrChild q);
-void insertAfterChild(adrParent p, adrChild q);
+void insertAfterChild(adrParent p, adrChild prec, adrChild q);
 
-void deleteFirstChild(adrParent p, adrChild q);
-void deleteLastChild(adrParent p, adrChild q);
-void deleteAfterChild(adrParent p, adrChild q);
+void deleteFirstChild(adrParent p, adrChild &q);
+void deleteLastChild(adrParent p, adrChild &q);
+void deleteAfterChild(adrParent p, adrChild prec, adrChild &q);
 
-adrChild findChild(adrChild q, string id);
+adrChild findChild(adrParent p, string id);
 
-void printInfo(infotype x);
-
-void printChild(adrChild q);
+void printChild(adrParent p);
 
 //Fungsi Unik
-void sortChildByAge(adrChild q, bool asc);
+void sortChildByAge(adrParent p);
 
 adrParent findAtasan(ListParent L, string idChild);
 
 int pindahChild(ListParent &L, string idChild, string idParentBaru, string jabatanBaru);
 
-int promosiChild(ListParent &L, string idChild, string idParentBaru, string jabatanBaru);
-
-//Bisa sewaktu-waktu dihapus
-void dealokasiChild(adrChild q);
-void dealokasiAllChild(adrChild q);
+int promosiChild(ListParent &L, string idChild, string jabatanBaru);
 
 #endif // CHILD_H_INCLUDED

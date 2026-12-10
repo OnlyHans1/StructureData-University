@@ -7,9 +7,9 @@
 using namespace std;
 
 typedef struct elmParent *adrParent;
-typedef struct Orang infotype;
+typedef struct Atasan infotype;
 
-struct Orang {
+struct Atasan {
     string id;
     string jabatan;
     string nama;
@@ -39,20 +39,19 @@ void insertAfterParent(ListParent &L, adrParent prec, adrParent p);
 
 adrParent findParent(ListParent L, string id);
 
-void deleteFirstParent(ListParent &L, adrParent p);
-void deleteLastParent(ListParent &L, adrParent p);
-void deleteAfterParent(ListParent &L, adrParent prec, adrParent p);
+void deleteFirstParent(ListParent &L, adrParent&p);
+void deleteLastParent(ListParent &L, adrParent &p);
+void deleteAfterParent(ListParent &L, adrParent prec, adrParent &p);
+
+void printParent(ListParent L);
 
 //Fungsi Unik
-void printByGender(ListParent L);
+void printByGender(ListParent L, string gender);
 
-void sortParentByAge(ListParent &L, bool asc);
-void sortAllByAge(ListParent &L, bool asc);
+void sortParentByAge(ListParent &L);
+void sortAllByAge(ListParent &L);
 
 void printByAgeRange(ListParent L, int minUmur, int maxUmur);
 
 void printAll(ListParent L);
-
-//Bisa Sewaktu-waktu dihapus
-void dealokasiParent(adrParent p);
 #endif // PARENT_H_INCLUDED

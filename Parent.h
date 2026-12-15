@@ -49,7 +49,6 @@ void printParent(ListParent L);
 void printByGender(ListParent L, string gender);
 
 void sortParentByAge(ListParent &L);
-void sortAllByAge(ListParent &L);
 
 void printByAgeRange(ListParent L, int minUmur, int maxUmur);
 

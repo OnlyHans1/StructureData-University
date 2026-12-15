@@ -45,25 +45,26 @@ void deleteAfterParent(ListParent &L, adrParent prec, adrParent p){
 }
 
 //Fungsi Unik
-void printByGender(ListParent L){
+void printByGender(ListParent L, string gender) {
     adrParent p = L.first;
-    
-    while (p != nullptr){
-        if (p -> info.gender == gender){
-            printInfo(p -> info);
+
+    while (p != nullptr) {
+        if (p->info.gender == gender) {
+            cout << p->info.nama << endl;
         }
-        p = p -> next;
+        p = p->next;
     }
 }
 
-vvoid sortParentByAge(ListParent &L) {
+void sortParentByAge(ListParent &L) {
     adrParent p = L.first;
 
     while (p != nullptr) {
         adrParent q = p->next;
+
         while (q != nullptr) {
             if (p->info.umur > q->info.umur) {
-                string temp = p->info;
+                infotypeParent temp = p->info;
                 p->info = q->info;
                 q->info = temp;
             }
@@ -72,11 +73,20 @@ vvoid sortParentByAge(ListParent &L) {
         p = p->next;
     }
 }
-void sortAllByAge(ListParent &L) {
-    
-}
 
-void printByAgeRange(ListParent L, int minUmur, int maxUmur);
+void printByAgeRange(ListParent L, int minUmur, int maxUmur) {
+    adrParent p = L.first;
+
+    while (p != nullptr) {
+        if (p->info.umur >= minUmur && p->info.umur <= maxUmur) {
+            cout << "ID     : " << p->info.id << endl;
+            cout << "Nama   : " << p->info.nama << endl;
+            cout << "Umur   : " << p->info.umur << endl;
+            cout << "Gender : " << p->info.gender << endl;
+        }
+        p = p->next;
+    }
+}
 
 //Child
 adrChild createChild(string id, string jabatan, string nama, string gender, int umur){
@@ -120,7 +130,37 @@ void insertAfterChild(adrParent p, adrChild q, adrChild prec){
         prec -> next = q;
     }
 }
+adrChild findChild(adrParent p, string id) {
+    if (p == nullptr) {
+        return nullptr;
+    }
 
-adrChild findChild(adrParent p, string id);
+    adrChild q = p->firstChild;
 
-int promosiChild(ListParent &L, string idChild, string idParentBaru, string jabatanBaru);
+    while (q != nullptr) {
+        if (q->info.id == id) {
+            return q;
+        }
+        q = q->next;
+    }
+
+    return nullptr;
+}
+
+int promosiChild(ListParent &L, string idChild, string jabatanBaru) {
+    adrParent p = findAtasan(L, idChild);
+
+    if (p == nullptr) {
+        return 0;
+    }
+
+    adrChild q = findChild(p, idChild);
+
+    if (q == nullptr) {
+        return 0;
+    }
+
+    q->info.jabatan = jabatanBaru;
+
+    return 1;
+}

@@ -2,10 +2,10 @@
 #include "Child.h"
 
 //Parent
-void deleteFirstParent(ListParent &L, adrParent p){
-    if L.first == nullptr {
+void deleteFirstParent(ListParent &L, adrParent &p){
+    if (L.first == nullptr) {
         cout << "List kosong";
-    } else if L.first == L.last {
+    } else if (L.first == L.last) {
         p = L.first;
         L.first = nullptr;
         L.last = nullptr;
@@ -14,33 +14,39 @@ void deleteFirstParent(ListParent &L, adrParent p){
         L.first = p -> next;
         L.first -> prev = nullptr;
         p -> next = nullptr;
-}
-void deleteLastParent(ListParent &L, adrParent p){
-    if L.first == nullptr {
-        cout << "Lis kosong";
     }
-    else if L.first == L.last {
+}
+
+void deleteLastParent(ListParent &L, adrParent &p){
+    if (L.first == nullptr) {
+        cout << "List kosong";
+    }
+    else if (L.first == L.last) {
         p = L.first;
         L.first = nullptr;
         L.last = nullptr;
     } else {
         p = L.last;
         L.last = p -> prev;
+        L.last -> next = nullptr;
         p -> prev = nullptr;
     }
 }
-void deleteAfterParent(ListParent &L, adrParent prec, adrParent p){
-    if prec == nullptr || prec -> next == nullptr {
+
+void deleteAfterParent(ListParent &L, adrParent prec, adrParent &p){
+    if (prec == nullptr || prec -> next == nullptr) {
         cout << "Tidak ada elemen setelah prec";
     } else {
         p = prec -> next;
-        if p == L.last {
+        if (p == L.last) {
             L.last = prec;
             prec -> next = nullptr;
         } else {
             prec -> next = p -> next;
             p -> next -> prev = prec;
         }
+        p -> next = nullptr;
+        p -> prev = nullptr;
     }
 }
 
@@ -88,9 +94,44 @@ void printByAgeRange(ListParent L, int minUmur, int maxUmur) {
     }
 }
 
+int gabungTim(ListParent &L, string idAsal, string idTujuan) {
+    adrParent asal = findParent(L, idAsal);
+    adrParent tujuan = findParent(L, idTujuan);
+    if (asal == nullptr || tujuan == nullptr || asal == tujuan || asal->firstChild == nullptr) {
+        return 0;
+    }
+
+    if (tujuan->firstChild == nullptr) {
+        tujuan->firstChild = asal->firstChild;
+    } else {
+        adrChild c = tujuan->firstChild;
+        while (c->next != nullptr) {
+            c = c->next;
+        }
+        c->next = asal->firstChild;
+    }
+    asal->firstChild = nullptr;
+    return 1;
+}
+
+int tukarTim(ListParent &L, string id1, string id2) {
+    adrParent p1 = findParent(L, id1);
+    adrParent p2 = findParent(L, id2);
+
+    if (p1 == nullptr || p2 == nullptr || p1 == p2) {
+        return 0;
+    }
+
+    adrChild temp = p1->firstChild;
+    p1->firstChild = p2->firstChild;
+    p2->firstChild = temp;
+
+    return 1;
+}
+
 //Child
 adrChild createChild(string id, string jabatan, string nama, string gender, int umur){
-    adrChild q = new Bawahan();
+    adrChild q = new elmChild();
 
     q -> info.id = id;
     q -> info.jabatan = jabatan;

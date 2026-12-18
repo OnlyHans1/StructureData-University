@@ -40,12 +40,11 @@ adrChild findChild(adrParent p, string id);
 void printChild(adrParent p);
 
 //Fungsi Unik
-void sortChildByAge(adrParent p);
 
 adrParent findAtasan(ListParent L, string idChild);
 
 int pindahChild(ListParent &L, string idChild, string idParentBaru, string jabatanBaru);
 
-int promosiChild(ListParent &L, string idChild, string jabatanBaru);
+int promosiKeParent(ListParent &L, string idChild, string jabatanBaru);
 
 #endif // CHILD_H_INCLUDED

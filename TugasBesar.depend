@@ -1,5 +1,27 @@
 # depslib dependency file v1.0
-1796613690 source:c:\users\rhaihan aditya\downloads\kuliah\struktur_data - sem 3\tugasbesar\main-child.cpp
+1797575300 source:c:\users\rhaihan aditya\downloads\kuliah\struktur_data - sem 3\tugasbesar\main-child.cpp
+	<iostream>
+	"Parent.h"
+	"Child.h"
 
-1796613672 source:c:\users\rhaihan aditya\downloads\kuliah\struktur_data - sem 3\tugasbesar\main-parent.cpp
+1797575300 source:c:\users\rhaihan aditya\downloads\kuliah\struktur_data - sem 3\tugasbesar\main-parent.cpp
+	<iostream>
+	"Parent.h"
+	"Child.h"
+
+1797574744 c:\users\rhaihan aditya\downloads\kuliah\struktur_data - sem 3\tugasbesar\parent.h
+	<iostream>
+	"Child.h"
+
+1797574744 c:\users\rhaihan aditya\downloads\kuliah\struktur_data - sem 3\tugasbesar\child.h
+	<iostream>
+
+1797575300 source:c:\users\rhaihan aditya\downloads\kuliah\struktur_data - sem 3\tugasbesar\main.cpp
+	<iostream>
+	"Parent.h"
+	"Child.h"
+
+1797575257 source:c:\users\rhaihan aditya\downloads\kuliah\struktur_data - sem 3\tugasbesar\mll-103022500105.cpp
+	"Parent.h"
+	"Child.h"
 

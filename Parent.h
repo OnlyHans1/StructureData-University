@@ -46,6 +46,10 @@ void deleteAfterParent(ListParent &L, adrParent prec, adrParent &p);
 void printParent(ListParent L);
 
 //Fungsi Unik
+int tukarTim(ListParent &L, string id1, string id2);
+
+int gabungTim(ListParent &L, string idAsal, string idTujuan);
+
 void printByGender(ListParent L, string gender);
 
 void sortParentByAge(ListParent &L);

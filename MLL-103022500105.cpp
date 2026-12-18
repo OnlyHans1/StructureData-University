@@ -3,7 +3,7 @@
 
 //Parent
 void createList(ListParent &L){
-    L.fisrt = nullptr;
+    L.first = nullptr;
     L.last = nullptr;
 }
 
@@ -85,7 +85,6 @@ void printAll(ListParent L){
 
     while (p != nullptr){
         cout << "== Atasan ==" << endl;
-        printInfo(p -> info);
         cout << "== Bawahan ==" << endl;
         printChild(p);
         cout << endl;
@@ -98,7 +97,7 @@ void deleteFirstChild(adrParent p, adrChild &q){
     if (p == nullptr || p -> firstChild == nullptr){
        q = nullptr;
     } else {
-        q = p -> firstchild;
+        q = p -> firstChild;
         p -> firstChild = q -> next;
         q -> next = nullptr;
     }
@@ -126,14 +125,6 @@ void deleteAfterChild(adrParent p, adrChild prec, adrChild &q){
     }
 }
 
-void printInfo(infotype x){
-    cout << "ID         : " << x.id << endl;
-    cout << "Nama       : " << x.nama << endl;
-    cout << "Jabatan    : " << x.jabatan << endl;
-    cout << "Gender     : " << x.gender << endl;
-    cout << "Umur       : " << x.umur << endl;
-}
-
 void printChild(adrParent p){
     adrChild q = p -> firstChild;
     if (p == nullptr || p -> firstChild == nullptr){
@@ -141,40 +132,16 @@ void printChild(adrParent p){
     }
 
     while (q != nullptr){
-        cout << "ID         : " << x.id << endl;
-        cout << "Nama       : " << x.nama << endl;
-        cout << "Jabatan    : " << x.jabatan << endl;
-        cout << "Gender     : " << x.gender << endl;
-        cout << "Umur       : " << x.umur << endl;
-        c = c -> next;
-    }
-}
-
-//Fungsi Unik
-void sortChildByAge(adrParent p){
-    adrChild q = p -> firstChild;
-
-    while (q != nullptr){
-        adrChild s = pq-> next;
-        while (s != nullptr){
-            bool tukar = false;
-            if (pilih == 1 && q -> info.umur > s -> info.umur){
-                tukar = true;
-            } else if (pilih == 2 && q -> info.umur < s -> info.umur){
-                tukar = true;
-            }
-
-            if (tukar) {
-                Bawahan temp = q -> info;
-                q -> info = s -> info;
-                s -> info = temp;
-            }
-            s = s -> next;
-        }
+        cout << "ID         : " << q -> info.id << endl;
+        cout << "Nama       : " << q -> info.nama << endl;
+        cout << "Jabatan    : " << q -> info.jabatan << endl;
+        cout << "Gender     : " << q -> info.gender << endl;
+        cout << "Umur       : " << q -> info.umur << endl;
         q = q -> next;
     }
 }
 
+//Fungsi Unik
 adrParent findAtasan(ListParent L, string idChild){
     adrParent p = L.first;
 
@@ -201,14 +168,14 @@ int pindahChild(ListParent &L, string idChild, string idParentBaru, string jabat
 
     adrChild q = nullptr;
     if (parentLama -> firstChild -> info.id == idChild) {
-        deleteFirstChild(parentLama->firstChild, q);
+        deleteFirstChild(parentLama, q);
     } else {
         adrChild prec = parentLama -> firstChild;
         while (prec->next != nullptr && prec->next->info.id != idChild) {
             prec = prec->next;
         }
         if (prec->next != nullptr) {
-            deleteAfterChild(prec, q);
+            deleteAfterChild(parentLama, prec, q);
         }
     }
 
@@ -226,5 +193,34 @@ int pindahChild(ListParent &L, string idChild, string idParentBaru, string jabat
         }
         s -> next = q;
     }
+    return 1;
+}
+
+int promosiKeParent(ListParent &L, string idChild, string jabatanBaru) {
+    adrParent p = findAtasan(L, idChild);
+    if (p == nullptr){
+        return 0;
+    }
+
+    adrChild q = nullptr;
+    if (p->firstChild->info.id == idChild) {
+        deleteFirstChild(p, q);
+    } else {
+        adrChild prec = p->firstChild;
+        while (prec->next != nullptr && prec->next->info.id != idChild) {
+            prec = prec->next;
+        }
+        if (prec->next != nullptr) {
+            deleteAfterChild(p, prec, q);
+        }
+    }
+
+    if (q == nullptr){
+        return 0;
+    }
+
+    adrParent baru = createParent(q->info.id, jabatanBaru, q->info.nama, q->info.gender, q->info.umur);
+    insertLastParent(L, baru);
+    delete q;
     return 1;
 }

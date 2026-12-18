@@ -45,9 +45,11 @@ void insertLastParent(ListParent &L, adrParent p){
 }
 
 void insertAfterParent(ListParent &L, adrParent prec, adrParent p){
-    if (L.first == nullptr && L.last == nullptr) {
-        L.first = p;
-        L.last = p;
+    if (prec == nullptr) {
+        return;
+    }
+    if (prec == L.last) {
+        insertLastParent(L, p);
     } else {
         p -> next = prec -> next;
         p -> prev = prec;
@@ -67,28 +69,37 @@ adrParent findParent(ListParent L, string id){
     return nullptr;
 }
 
-void printParent(ListParent L) {
+void printParent(ListParent L){
     adrParent p = L.first;
-
-    if (p == nullptr){
-        cout << "List Atasan Kosong." << endl;
-    }
-    while (p != nullptr){
-        printParent(L);
-        cout << "-------------------" << endl;
-        p = p -> next;
+    if (p == nullptr) {
+        cout << "list atasan kosong" << endl;
+    } else {
+        while (p != nullptr) {
+            cout << "id: " << p -> info.id << endl;
+            cout << "nama: " << p -> info.nama << endl;
+            cout << "jabatan: " << p -> info.jabatan << endl;
+            cout << "gender: " << p -> info.gender << endl;
+            cout << "umur: " << p -> info.umur << endl;
+            cout << endl;
+            p = p -> next;
+        }
     }
 }
 
 void printAll(ListParent L){
     adrParent p = L.first;
-
-    while (p != nullptr){
-        cout << "== Atasan ==" << endl;
-        cout << "== Bawahan ==" << endl;
-        printChild(p);
-        cout << endl;
-        p = p -> next;
+    if (p == nullptr) {
+        cout << "list kosong" << endl;
+    } else {
+        while (p != nullptr) {
+            cout << "atasan: " << p -> info.id << " | " << p -> info.nama
+                 << " (" << p -> info.jabatan << ", " << p -> info.gender
+                 << ", " << p -> info.umur << ")" << endl;
+            cout << "bawahan:" << endl;
+            printChild(p);
+            cout << endl;
+            p = p -> next;
+        }
     }
 }
 
@@ -102,12 +113,16 @@ void deleteFirstChild(adrParent p, adrChild &q){
         q -> next = nullptr;
     }
 }
+
 void deleteLastChild(adrParent p, adrChild &q){
-    if (p == nullptr || p -> firstChild == nullptr){
+    if (p == nullptr || p -> firstChild == nullptr) {
         q = nullptr;
+    } else if (p -> firstChild -> next == nullptr) {
+        q = p -> firstChild;
+        p -> firstChild = nullptr;
     } else {
         adrChild s = p -> firstChild;
-        while (s -> next -> next != nullptr){
+        while (s -> next -> next != nullptr) {
             s = s -> next;
         }
         q = s -> next;
@@ -116,7 +131,7 @@ void deleteLastChild(adrParent p, adrChild &q){
 }
 
 void deleteAfterChild(adrParent p, adrChild prec, adrChild &q){
-    if (p == nullptr || p -> firstChild == nullptr){
+    if (p == nullptr || prec == nullptr || prec -> next == nullptr) {
         q = nullptr;
     } else {
         q = prec -> next;
@@ -126,18 +141,16 @@ void deleteAfterChild(adrParent p, adrChild prec, adrChild &q){
 }
 
 void printChild(adrParent p){
-    adrChild q = p -> firstChild;
-    if (p == nullptr || p -> firstChild == nullptr){
-        cout << "(Tidak ada bawahan)" << endl;
-    }
-
-    while (q != nullptr){
-        cout << "ID         : " << q -> info.id << endl;
-        cout << "Nama       : " << q -> info.nama << endl;
-        cout << "Jabatan    : " << q -> info.jabatan << endl;
-        cout << "Gender     : " << q -> info.gender << endl;
-        cout << "Umur       : " << q -> info.umur << endl;
-        q = q -> next;
+    if (p == nullptr || p -> firstChild == nullptr) {
+        cout << "  (tidak ada bawahan)" << endl;
+    } else {
+        adrChild q = p -> firstChild;
+        while (q != nullptr) {
+            cout << "  - " << q -> info.id << " | " << q -> info.nama
+                 << " (" << q -> info.jabatan << ", " << q -> info.gender
+                 << ", " << q -> info.umur << ")" << endl;
+            q = q -> next;
+        }
     }
 }
 

@@ -12,10 +12,10 @@ void menuAdmin(ListParent &L) {
 
     do {
         cout << "\n=== MENU ADMIN ===" << endl;
-        cout << "1. Insert Kaprodi" << endl;
-        cout << "2. Delete Kaprodi" << endl;
-        cout << "3. Insert Dosen" << endl;
-        cout << "4. Delete Dosen" << endl;
+        cout << "1. Insert Parent" << endl;
+        cout << "2. Delete Parent" << endl;
+        cout << "3. Insert Child" << endl;
+        cout << "4. Delete Child" << endl;
         cout << "5. Tukar Tim (Swap Child 2 Parent)" << endl;
         cout << "6. Gabung Tim (Merge Child ke Parent Lain)" << endl;
         cout << "7. Mutasi Child (Pindah Parent)" << endl;

@@ -13,11 +13,11 @@ void menuUser(ListParent &L) {
     do {
         cout << "\n=== MENU USER ===" << endl;
         cout << "1. Tampilkan Semua Struktur" << endl;
-        cout << "2. Tampilkan Semua Parent" << endl;
-        cout << "3. Tampilkan Child dari Parent" << endl;
-        cout << "4. Cari Parent" << endl;
-        cout << "5. Cari Child" << endl;
-        cout << "6. Cari Atasan dari Child" << endl;
+        cout << "2. Tampilkan Semua Kaprodi" << endl;
+        cout << "3. Tampilkan Dosen dari Kaprodi" << endl;
+        cout << "4. Cari Kaprodi" << endl;
+        cout << "5. Cari Dosen" << endl;
+        cout << "6. Cari Kaprodi dari Dosen" << endl;
         cout << "0. Kembali" << endl;
         cout << "Pilih: ";
         cin >> pil;
@@ -32,45 +32,44 @@ void menuUser(ListParent &L) {
                 break;
 
             case 3:
-                cout << "ID Parent: "; cin >> idP;
+                cout << "ID Kaprodi: "; cin >> idP;
                 p = findParent(L, idP);
                 if (p != nullptr) printChild(p);
-                else cout << "Parent tidak ketemu" << endl;
+                else cout << "Kaprodi tidak ketemu" << endl;
                 break;
 
             case 4:
-                cout << "ID Parent: "; cin >> idP;
                 p = findParent(L, idP);
                 if (p != nullptr) {
                     cout << p->info.id << " | " << p->info.nama << " | " << p->info.jabatan
                          << " | " << p->info.gender << " | " << p->info.umur << " thn" << endl;
                 } else {
-                    cout << "Parent tidak ketemu" << endl;
+                    cout << "Kaprodi tidak ketemu" << endl;
                 }
                 break;
 
             case 5:
-                cout << "ID Parent: "; cin >> idP;
+                cout << "ID Kaprodi: "; cin >> idP;
                 p = findParent(L, idP);
                 if (p != nullptr) {
-                    cout << "ID Child: "; cin >> idC;
+                    cout << "ID Dosen: "; cin >> idC;
                     q = findChild(p, idC);
                     if (q != nullptr) {
                         cout << q->info.id << " | " << q->info.nama << " | " << q->info.jabatan
                              << " | " << q->info.gender << " | " << q->info.umur << " thn" << endl;
                     } else {
-                        cout << "Child tidak ketemu" << endl;
+                        cout << "Dosen tidak ketemu" << endl;
                     }
                 } else {
-                    cout << "Parent tidak ketemu" << endl;
+                    cout << "Kaprodi tidak ketemu" << endl;
                 }
                 break;
 
             case 6:
-                cout << "ID Child: "; cin >> idC;
+                cout << "ID Dosen: "; cin >> idC;
                 p = findAtasan(L, idC);
                 if (p != nullptr) {
-                    cout << "Atasan: " << p->info.nama << " (" << p->info.jabatan << ")" << endl;
+                    cout << "Kaprodi: " << p->info.nama << " (" << p->info.jabatan << ")" << endl;
                 } else {
                     cout << "Tidak ketemu" << endl;
                 }

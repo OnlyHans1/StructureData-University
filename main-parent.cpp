@@ -12,14 +12,14 @@ void menuAdmin(ListParent &L) {
 
     do {
         cout << "\n=== MENU ADMIN ===" << endl;
-        cout << "1. Insert Parent" << endl;
-        cout << "2. Delete Parent" << endl;
-        cout << "3. Insert Child" << endl;
-        cout << "4. Delete Child" << endl;
-        cout << "5. Tukar Tim (Swap Child 2 Parent)" << endl;
-        cout << "6. Gabung Tim (Merge Child ke Parent Lain)" << endl;
-        cout << "7. Mutasi Child (Pindah Parent)" << endl;
-        cout << "8. Promosi Child jadi Parent" << endl;
+        cout << "1. Insert Kaprodi" << endl;
+        cout << "2. Delete Kaprodi" << endl;
+        cout << "3. Insert Dosen" << endl;
+        cout << "4. Delete Dosen" << endl;
+        cout << "5. Tukar Tim (Swap Dosen dari Kaprodi)" << endl;
+        cout << "6. Gabung Tim (Merge Dosen ke Kaprodi Lain)" << endl;
+        cout << "7. Mutasi Dosen (Pindah Kaprodi)" << endl;
+        cout << "8. Promosi Dosen jadi Kaprodi" << endl;
         cout << "0. Kembali" << endl;
         cout << "Pilih: ";
         cin >> pil;
@@ -39,7 +39,7 @@ void menuAdmin(ListParent &L) {
                     cout << "ID Prec: "; cin >> idPrec;
                     precP = findParent(L, idPrec);
                     if (precP != nullptr) insertAfterParent(L, precP, p);
-                    else cout << "Parent tidak ketemu" << endl;
+                    else cout << "Kaprodi tidak ketemu" << endl;
                 } else if (sub == 3) insertLastParent(L, p);
                 break;
 
@@ -60,7 +60,7 @@ void menuAdmin(ListParent &L) {
                 break;
 
             case 3:
-                cout << "ID Parent: "; cin >> idP;
+                cout << "ID Kaprodi: "; cin >> idP;
                 p = findParent(L, idP);
                 if (p != nullptr) {
                     cout << "1.First  2.After  3.Last : "; cin >> sub;
@@ -76,15 +76,15 @@ void menuAdmin(ListParent &L) {
                         cout << "ID Prec: "; cin >> idPrec;
                         precC = findChild(p, idPrec);
                         if (precC != nullptr) insertAfterChild(p, precC, q);
-                        else cout << "Child tidak ketemu" << endl;
+                        else cout << "Dosen tidak ketemu" << endl;
                     } else if (sub == 3) insertLastChild(p, q);
                 } else {
-                    cout << "Parent tidak ketemu" << endl;
+                    cout << "Kaprodi tidak ketemu" << endl;
                 }
                 break;
 
             case 4:
-                cout << "ID Parent: "; cin >> idP;
+                cout << "ID Kaprodi: "; cin >> idP;
                 p = findParent(L, idP);
                 if (p != nullptr) {
                     q = nullptr;
@@ -98,36 +98,36 @@ void menuAdmin(ListParent &L) {
 
                     if (q != nullptr) cout << "Terhapus: " << q->info.nama << endl;
                 } else {
-                    cout << "Parent tidak ketemu" << endl;
+                    cout << "Kaprodi tidak ketemu" << endl;
                 }
                 break;
 
             case 5:
-                cout << "ID Parent 1: "; cin >> id1;
-                cout << "ID Parent 2: "; cin >> id2;
+                cout << "ID Kaprodi 1: "; cin >> id1;
+                cout << "ID Kaprodi 2: "; cin >> id2;
                 if (tukarTim(L, id1, id2) == 1) cout << "Tukar tim berhasil" << endl;
                 else cout << "Tukar tim gagal" << endl;
                 break;
 
             case 6:
-                cout << "ID Parent Asal: "; cin >> id1;
-                cout << "ID Parent Tujuan: "; cin >> id2;
+                cout << "ID Kaprodi Asal: "; cin >> id1;
+                cout << "ID Kaprodi Tujuan: "; cin >> id2;
                 if (gabungTim(L, id1, id2) == 1) cout << "Gabung tim berhasil" << endl;
                 else cout << "Gabung tim gagal" << endl;
                 break;
 
             case 7:
-                cout << "ID Child: "; cin >> idC;
-                cout << "ID Parent Baru: "; cin >> idP;
+                cout << "ID Dosen: "; cin >> idC;
+                cout << "ID Kaprodi Baru: "; cin >> idP;
                 cout << "Jabatan Baru: "; cin >> jabBaru;
                 if (pindahChild(L, idC, idP, jabBaru) == 1) cout << "Mutasi berhasil" << endl;
                 else cout << "Mutasi gagal" << endl;
                 break;
 
             case 8:
-                cout << "ID Child: "; cin >> idC;
+                cout << "ID Dosen: "; cin >> idC;
                 cout << "Jabatan Baru: "; cin >> jabBaru;
-                if (promosiKeParent(L, idC, jabBaru) == 1) cout << "Promosi ke Parent berhasil" << endl;
+                if (promosiKeParent(L, idC, jabBaru) == 1) cout << "Promosi ke Kaprodi berhasil" << endl;
                 else cout << "Promosi gagal" << endl;
                 break;
 

@@ -28,16 +28,36 @@ void menuAdmin(ListParent &L) {
             case 1:
                 cout << "1.First  2.After  3.Last : ";
                 cin >> sub;
+                if (sub < 1 || sub > 3) {
+                    cout << "Pilihan posisi salah" << endl;
+                    break;
+                }
+
                 cout << "ID: ";
                 cin >> id;
+                if (findParent(L, id) != nullptr || findAtasan(L, id) != nullptr){
+                    cout << "Id sudah dipakai" << endl;
+                    break;
+                }
+
                 cout << "Nama: ";
                 cin >> nama;
                 cout << "Jabatan: ";
                 cin >> jab;
+
                 cout << "Gender (L/P): ";
                 cin >> gender;
+                if (gender != "L" && gender != "P"){
+                    cout << "Gender harus L atau P" << endl;
+                    break;
+                }
+
                 cout << "Umur: ";
                 cin >> umur;
+                if (umur <= 0 || umur > 75){
+                    cout << "Umur tidak valid" << endl;
+                    break;
+                }
 
                 p = createParent(id, jab, nama, gender, umur);
 
@@ -64,6 +84,10 @@ void menuAdmin(ListParent &L) {
 
                 cout << "1.First  2.After  3.Last : ";
                 cin >> sub;
+                if (sub < 1 || sub > 3) {
+                    cout << "Pilihan posisi salah" << endl;
+                    break;
+                }
 
                 if (sub == 1) {
                     deleteFirstParent(L, p);
@@ -81,6 +105,10 @@ void menuAdmin(ListParent &L) {
 
                 if (p != nullptr) {
                     cout << "Terhapus: " << p->info.nama << endl;
+                } else if (L.first == nullptr) {
+                    cout << "List Kosong" << endl;
+                } else {
+                    cout << "Tidak ada Kaprodi yang dihapus" << endl;
                 }
                 break;
 
@@ -89,38 +117,60 @@ void menuAdmin(ListParent &L) {
                 cin >> idP;
 
                 p = findParent(L, idP);
-                if (p != nullptr) {
-                    cout << "1.First  2.After  3.Last : ";
-                    cin >> sub;
-                    cout << "ID: ";
-                    cin >> id;
-                    cout << "Nama: ";
-                    cin >> nama;
-                    cout << "Jabatan: ";
-                    cin >> jab;
-                    cout << "Gender (L/P): ";
-                    cin >> gender;
-                    cout << "Umur: ";
-                    cin >> umur;
-                    q = createChild(id, jab, nama, gender, umur);
-
-                    if (sub == 1) {
-                        insertFirstChild(p, q);
-                    } else if (sub == 2) {
-                        cout << "ID Prec: ";
-                        cin >> idPrec;
-                        precC = findChild(p, idPrec);
-
-                        if (precC != nullptr) {
-                            insertAfterChild(p, precC, q);
-                        } else {
-                            cout << "Dosen tidak ketemu" << endl;
-                        }
-                    } else if (sub == 3) {
-                        insertLastChild(p, q);
-                    }
-                } else {
+                if (p == nullptr) {
                     cout << "Kaprodi tidak ketemu" << endl;
+                    break;
+                }
+
+                cout << "1.First  2.After  3.Last : ";
+                cin >> sub;
+                if (sub < 1 || sub > 3) {
+                    cout << "Pilihan posisi salah" << endl;
+                    break;
+                }
+
+                cout << "ID: ";
+                cin >> id;
+                if (findParent(L, id) != nullptr || findAtasan(L, id) != nullptr){
+                    cout << "Id sudah dipakai" << endl;
+                    break;
+                }
+
+                cout << "Nama: ";
+                cin >> nama;
+                cout << "Jabatan: ";
+                cin >> jab;
+
+                cout << "Gender (L/P): ";
+                cin >> gender;
+                if (gender != "L" && gender != "P"){
+                    cout << "Gender harus L atau P" << endl;
+                    break;
+                }
+
+                cout << "Umur: ";
+                cin >> umur;
+                if (umur <= 0 || umur > 75){
+                    cout << "Umur tidak valid" << endl;
+                    break;
+                }
+
+                q = createChild(id, jab, nama, gender, umur);
+
+                if (sub == 1) {
+                    insertFirstChild(p, q);
+                } else if (sub == 2) {
+                    cout << "ID Prec: ";
+                    cin >> idPrec;
+                    precC = findChild(p, idPrec);
+
+                    if (precC != nullptr) {
+                        insertAfterChild(p, precC, q);
+                    } else {
+                        cout << "Dosen tidak ketemu" << endl;
+                    }
+                } else if (sub == 3) {
+                    insertLastChild(p, q);
                 }
                 break;
 
@@ -129,31 +179,42 @@ void menuAdmin(ListParent &L) {
                 cin >> idP;
 
                 p = findParent(L, idP);
-                if (p != nullptr) {
-                    q = nullptr;
-                    cout << "1.First  2.After  3.Last : ";
-                    cin >> sub;
-
-                    if (sub == 1) {
-                       deleteFirstChild(p, q);
-                    }
-                    else if (sub == 2) {
-                        cout << "ID Prec: ";
-                        cin >> idPrec;
-
-                        precC = findChild(p, idPrec);
-                        if (precC != nullptr) {
-                            deleteAfterChild(p, precC, q);
-                        }
-                    } else if (sub == 3) {
-                        deleteLastChild(p, q);
-                    }
-
-                    if (q != nullptr) {
-                        cout << "Terhapus: " << q->info.nama << endl;
-                    }
-                } else {
+                if (p == nullptr) {
                     cout << "Kaprodi tidak ketemu" << endl;
+                    break;
+                }
+
+                if (p->firstChild == nullptr) {
+                    cout << "Belum ada Dosen" << endl;
+                    break;
+                }
+
+                q = nullptr;
+                cout << "1.First  2.After  3.Last : ";
+                cin >> sub;
+                if (sub < 1 || sub > 3) {
+                    cout << "Pilihan posisi salah" << endl;
+                    break;
+                }
+
+                if (sub == 1) {
+                    deleteFirstChild(p, q);
+                } else if (sub == 2) {
+                    cout << "ID Prec: ";
+                    cin >> idPrec;
+
+                    precC = findChild(p, idPrec);
+                    if (precC != nullptr) {
+                            deleteAfterChild(p, precC, q);
+                    } else {
+                        cout << "Dosen tidak ketemu" << endl;
+                    }
+                } else if (sub == 3) {
+                    deleteLastChild(p, q);
+                }
+
+                if (q != nullptr) {
+                    cout << "Terhapus: " << q->info.nama << endl;
                 }
                 break;
 
@@ -162,6 +223,10 @@ void menuAdmin(ListParent &L) {
                 cin >> id1;
                 cout << "ID Kaprodi 2: ";
                 cin >> id2;
+                if (id1 == id2){
+                    cout << "ID Kaprodi tidak boleh sama" << endl;
+                    break;
+                }
 
                 if (tukarTim(L, id1, id2) == 1) {
                     cout << "Tukar tim berhasil" << endl;
@@ -175,6 +240,10 @@ void menuAdmin(ListParent &L) {
                 cin >> id1;
                 cout << "ID Kaprodi Tujuan: ";
                 cin >> id2;
+                if (id1 == id2){
+                    cout << "ID Kaprodi tidak boleh sama" << endl;
+                    break;
+                }
 
                 if (gabungTim(L, id1, id2) == 1) {
                     cout << "Gabung tim berhasil" << endl;

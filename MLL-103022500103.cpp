@@ -4,7 +4,7 @@
 //Parent
 void deleteFirstParent(ListParent &L, adrParent &p){
     if (L.first == nullptr) {
-        cout << "List kosong";
+        p = nullptr;
     } else if (L.first == L.last) {
         p = L.first;
         L.first = nullptr;
@@ -19,7 +19,7 @@ void deleteFirstParent(ListParent &L, adrParent &p){
 
 void deleteLastParent(ListParent &L, adrParent &p){
     if (L.first == nullptr) {
-        cout << "List kosong";
+        p = nullptr;
     } else if (L.first == L.last) {
         p = L.first;
         L.first = nullptr;
@@ -34,7 +34,7 @@ void deleteLastParent(ListParent &L, adrParent &p){
 
 void deleteAfterParent(ListParent &L, adrParent prec, adrParent &p){
     if (prec == nullptr || prec -> next == nullptr) {
-        cout << "Tidak ada elemen setelah prec";
+        p = nullptr;
     } else {
         p = prec -> next;
         if (p == L.last) {
@@ -123,7 +123,7 @@ void insertLastChild(adrParent p, adrChild q){
     }
 }
 
-void insertAfterChild(adrParent p, adrChild q, adrChild prec){
+void insertAfterChild(adrParent p, adrChild prec, adrChild q){
     if(p == nullptr || p -> firstChild == nullptr){
         p -> firstChild = q;
     } else {

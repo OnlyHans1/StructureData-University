@@ -50,11 +50,5 @@ int tukarTim(ListParent &L, string id1, string id2);
 
 int gabungTim(ListParent &L, string idAsal, string idTujuan);
 
-void printByGender(ListParent L, string gender);
-
-void sortParentByAge(ListParent &L);
-
-void printByAgeRange(ListParent L, int minUmur, int maxUmur);
-
 void printAll(ListParent L);
 #endif // PARENT_H_INCLUDED

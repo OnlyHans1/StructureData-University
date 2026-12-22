@@ -24,21 +24,39 @@ void menuUser(ListParent &L) {
 
         switch (pil) {
             case 1:
-                printAll(L);
+                if (L.first == nullptr){
+                    cout << "List Kosong";
+                } else {
+                    printAll(L);
+                }
                 break;
 
             case 2:
-                printParent(L);
+                if (L.first == nullptr){
+                    cout << "List Kaprodi Kosong";
+                } else {
+                    printParent(L);
+                }
                 break;
 
             case 3:
-                cout << "ID Kaprodi: "; cin >> idP;
+                cout << "ID Kaprodi: ";
+                cin >> idP;
+
                 p = findParent(L, idP);
-                if (p != nullptr) printChild(p);
-                else cout << "Kaprodi tidak ketemu" << endl;
+                if (p != nullptr) {
+                    printChild(p);
+                } else if (p -> firstChild == nullptr) {
+                    cout << "Tidak ada bawahan" << endl;
+                } else {
+                    cout << "Kaprodi tidak ketemu" << endl;
+                }
                 break;
 
             case 4:
+                cout << "ID Kaprodi: ";
+                cin >> idP;
+
                 p = findParent(L, idP);
                 if (p != nullptr) {
                     cout << p->info.id << " | " << p->info.nama << " | " << p->info.jabatan
@@ -49,10 +67,14 @@ void menuUser(ListParent &L) {
                 break;
 
             case 5:
-                cout << "ID Kaprodi: "; cin >> idP;
+                cout << "ID Kaprodi: ";
+                cin >> idP;
+
                 p = findParent(L, idP);
                 if (p != nullptr) {
-                    cout << "ID Dosen: "; cin >> idC;
+                    cout << "ID Dosen: ";
+                    cin >> idC;
+
                     q = findChild(p, idC);
                     if (q != nullptr) {
                         cout << q->info.id << " | " << q->info.nama << " | " << q->info.jabatan
@@ -66,17 +88,23 @@ void menuUser(ListParent &L) {
                 break;
 
             case 6:
-                cout << "ID Dosen: "; cin >> idC;
+                cout << "ID Dosen: ";
+                cin >> idC;
+
                 p = findAtasan(L, idC);
                 if (p != nullptr) {
-                    cout << "Kaprodi: " << p->info.nama << " (" << p->info.jabatan << ")" << endl;
+                    cout << p->info.id << " | " << p->info.nama << " | " << p->info.jabatan
+                         << " | " << p->info.gender << " | " << p->info.umur << " thn" << endl;
                 } else {
                     cout << "Tidak ketemu" << endl;
                 }
                 break;
 
-            case 0: break;
-            default: cout << "Pilihan salah" << endl;
+            case 0:
+                break;
+
+            default:
+                cout << "Pilihan salah" << endl;
         }
     } while (pil != 0);
 }

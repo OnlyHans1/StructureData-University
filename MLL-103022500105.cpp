@@ -71,35 +71,22 @@ adrParent findParent(ListParent L, string id){
 
 void printParent(ListParent L){
     adrParent p = L.first;
-    if (p == nullptr) {
-        cout << "list atasan kosong" << endl;
-    } else {
-        while (p != nullptr) {
-            cout << "id: " << p -> info.id << endl;
-            cout << "nama: " << p -> info.nama << endl;
-            cout << "jabatan: " << p -> info.jabatan << endl;
-            cout << "gender: " << p -> info.gender << endl;
-            cout << "umur: " << p -> info.umur << endl;
-            cout << endl;
-            p = p -> next;
-        }
+    while (p != nullptr){
+        cout << p->info.id << " | " << p->info.nama << " | " << p->info.jabatan
+             << " | " << p->info.gender << " | " << p->info.umur << " thn" << endl;
+        p = p->next;
     }
 }
 
 void printAll(ListParent L){
     adrParent p = L.first;
-    if (p == nullptr) {
-        cout << "list kosong" << endl;
-    } else {
-        while (p != nullptr) {
-            cout << "atasan: " << p -> info.id << " | " << p -> info.nama
-                 << " (" << p -> info.jabatan << ", " << p -> info.gender
-                 << ", " << p -> info.umur << ")" << endl;
-            cout << "bawahan:" << endl;
-            printChild(p);
-            cout << endl;
-            p = p -> next;
-        }
+    while (p != nullptr) {
+        cout << "[KAPRODI] " << p->info.id << " | " << p->info.nama << " | " << p->info.jabatan
+             << " | " << p->info.gender << " | " << p->info.umur << " thn" << endl;
+        cout << "Daftar Dosen:" << endl;
+        printChild(p);
+        cout << endl;
+        p = p->next;
     }
 }
 
@@ -141,16 +128,12 @@ void deleteAfterChild(adrParent p, adrChild prec, adrChild &q){
 }
 
 void printChild(adrParent p){
-    if (p == nullptr || p -> firstChild == nullptr) {
-        cout << "  (tidak ada bawahan)" << endl;
-    } else {
-        adrChild q = p -> firstChild;
-        while (q != nullptr) {
-            cout << "  - " << q -> info.id << " | " << q -> info.nama
-                 << " (" << q -> info.jabatan << ", " << q -> info.gender
-                 << ", " << q -> info.umur << ")" << endl;
-            q = q -> next;
-        }
+    adrChild q = p->firstChild;
+    while (q != nullptr) {
+        cout << "  - ";
+        cout << q->info.id << " | " << q->info.nama << " | " << q->info.jabatan
+             << " | " << q->info.gender << " | " << q->info.umur << " thn" << endl;
+        q = q->next;
     }
 }
 

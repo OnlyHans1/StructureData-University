@@ -8,19 +8,19 @@ void menuAdmin(ListParent &L);
 void menuUser(ListParent &L);
 
 void initData(ListParent &L) {
-    adrParent p1 = createParent("P01", "Dekan_FIF", "Budi", "L", 56);
-    adrParent p2 = createParent("P02", "Dekan_FRI", "Siti", "P", 47);
-    adrParent p3 = createParent("P03", "Dekan_FTE", "Hendra", "L", 52);
+    adrParent p1 = createParent("P01", "Kaprodi_IF", "Budi", "L", 56);
+    adrParent p2 = createParent("P02", "Kaprodi_SI", "Siti", "P", 47);
+    adrParent p3 = createParent("P03", "Kaprodi_TE", "Hendra", "L", 52);
 
     insertLastParent(L, p1);
     insertLastParent(L, p2);
     insertLastParent(L, p3);
 
-    insertLastChild(p1, createChild("C01", "Kaprodi_RPL", "Andi", "L", 38));
-    insertLastChild(p1, createChild("C02", "Kaprodi_IF", "Rina", "P", 35));
-    insertLastChild(p2, createChild("C03", "Kaprodi_SI", "Dedi", "L", 40));
-    insertLastChild(p2, createChild("C04", "Kaprodi_TI", "Maya", "P", 55));
-    insertLastChild(p3, createChild("C05", "Kaprodi_TE", "Agus", "L", 44));
+    insertLastChild(p1, createChild("D01", "Dosen_IF", "Andi", "L", 38));
+    insertLastChild(p1, createChild("D02", "Dosen_IF", "Rina", "P", 35));
+    insertLastChild(p2, createChild("D03", "Dosen_SI", "Dedi", "L", 40));
+    insertLastChild(p2, createChild("D04", "Dosen_SI", "Maya", "P", 55));
+    insertLastChild(p3, createChild("D05", "Dosen_TE", "Agus", "L", 44));
 }
 
 int main() {
@@ -38,10 +38,20 @@ int main() {
         cin >> pil;
 
         switch (pil) {
-            case 1: menuAdmin(L); break;
-            case 2: menuUser(L); break;
-            case 0: cout << "Keluar..." << endl; break;
-            default: cout << "Pilihan salah" << endl;
+            case 1:
+                menuAdmin(L);
+                break;
+
+            case 2:
+                menuUser(L);
+                break;
+
+            case 0:
+                cout << "Keluar..." << endl;
+                break;
+
+            default:
+                cout << "Pilihan salah" << endl;
         }
     } while (pil != 0);
 

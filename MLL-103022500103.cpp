@@ -20,8 +20,7 @@ void deleteFirstParent(ListParent &L, adrParent &p){
 void deleteLastParent(ListParent &L, adrParent &p){
     if (L.first == nullptr) {
         cout << "List kosong";
-    }
-    else if (L.first == L.last) {
+    } else if (L.first == L.last) {
         p = L.first;
         L.first = nullptr;
         L.last = nullptr;
@@ -51,52 +50,10 @@ void deleteAfterParent(ListParent &L, adrParent prec, adrParent &p){
 }
 
 //Fungsi Unik
-void printByGender(ListParent L, string gender) {
-    adrParent p = L.first;
-
-    while (p != nullptr) {
-        if (p->info.gender == gender) {
-            cout << p->info.nama << endl;
-        }
-        p = p->next;
-    }
-}
-
-void sortParentByAge(ListParent &L) {
-    adrParent p = L.first;
-
-    while (p != nullptr) {
-        adrParent q = p->next;
-
-        while (q != nullptr) {
-            if (p->info.umur > q->info.umur) {
-                infotypeParent temp = p->info;
-                p->info = q->info;
-                q->info = temp;
-            }
-            q = q->next;
-        }
-        p = p->next;
-    }
-}
-
-void printByAgeRange(ListParent L, int minUmur, int maxUmur) {
-    adrParent p = L.first;
-
-    while (p != nullptr) {
-        if (p->info.umur >= minUmur && p->info.umur <= maxUmur) {
-            cout << "ID     : " << p->info.id << endl;
-            cout << "Nama   : " << p->info.nama << endl;
-            cout << "Umur   : " << p->info.umur << endl;
-            cout << "Gender : " << p->info.gender << endl;
-        }
-        p = p->next;
-    }
-}
-
 int gabungTim(ListParent &L, string idAsal, string idTujuan) {
     adrParent asal = findParent(L, idAsal);
     adrParent tujuan = findParent(L, idTujuan);
+
     if (asal == nullptr || tujuan == nullptr || asal == tujuan || asal->firstChild == nullptr) {
         return 0;
     }
@@ -111,6 +68,7 @@ int gabungTim(ListParent &L, string idAsal, string idTujuan) {
         c->next = asal->firstChild;
     }
     asal->firstChild = nullptr;
+
     return 1;
 }
 
@@ -151,6 +109,7 @@ void insertFirstChild(adrParent p, adrChild q){
         p -> firstChild = q;
     }
 }
+
 void insertLastChild(adrParent p, adrChild q){
     if(p == nullptr || p -> firstChild == nullptr){
         p -> firstChild = q;
@@ -163,6 +122,7 @@ void insertLastChild(adrParent p, adrChild q){
         q -> next = nullptr;
     }
 }
+
 void insertAfterChild(adrParent p, adrChild q, adrChild prec){
     if(p == nullptr || p -> firstChild == nullptr){
         p -> firstChild = q;
@@ -171,6 +131,7 @@ void insertAfterChild(adrParent p, adrChild q, adrChild prec){
         prec -> next = q;
     }
 }
+
 adrChild findChild(adrParent p, string id) {
     if (p == nullptr) {
         return nullptr;

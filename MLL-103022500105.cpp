@@ -47,8 +47,7 @@ void insertLastParent(ListParent &L, adrParent p){
 void insertAfterParent(ListParent &L, adrParent prec, adrParent p){
     if (prec == nullptr) {
         return;
-    }
-    if (prec == L.last) {
+    } else if (prec == L.last) {
         insertLastParent(L, p);
     } else {
         p -> next = prec -> next;

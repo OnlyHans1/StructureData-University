@@ -63,6 +63,7 @@ void menuAdmin(ListParent &L) {
 
                 if (sub == 1) {
                     insertFirstParent(L, p);
+                    cout << "Penambahan Kaprodi berhasil" << endl;
                 } else if (sub == 2) {
                     cout << "ID Prec: ";
                     cin >> idPrec;
@@ -70,12 +71,14 @@ void menuAdmin(ListParent &L) {
 
                     if (precP != nullptr) {
                         insertAfterParent(L, precP, p);
+                        cout << "Penambahan Kaprodi berhasil" << endl;
                     } else {
                         cout << "Kaprodi tidak ketemu" << endl;
                     }
 
                 } else if (sub == 3) {
                     insertLastParent(L, p);
+                    cout << "Penambahan Kaprodi berhasil" << endl;
                 }
                 break;
 
@@ -159,6 +162,7 @@ void menuAdmin(ListParent &L) {
 
                 if (sub == 1) {
                     insertFirstChild(p, q);
+                    cout << "Penambahan Dosen berhasil" << endl;
                 } else if (sub == 2) {
                     cout << "ID Prec: ";
                     cin >> idPrec;
@@ -166,11 +170,13 @@ void menuAdmin(ListParent &L) {
 
                     if (precC != nullptr) {
                         insertAfterChild(p, precC, q);
+                        cout << "Penambahan Dosen berhasil" << endl;
                     } else {
                         cout << "Dosen tidak ketemu" << endl;
                     }
                 } else if (sub == 3) {
                     insertLastChild(p, q);
+                    cout << "Penambahan Dosen berhasil" << endl;
                 }
                 break;
 

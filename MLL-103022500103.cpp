@@ -15,6 +15,10 @@ void deleteFirstParent(ListParent &L, adrParent &p){
         L.first -> prev = nullptr;
         p -> next = nullptr;
     }
+
+    if (p != nullptr){
+        deleteAllChild(p);
+    }
 }
 
 void deleteLastParent(ListParent &L, adrParent &p){
@@ -29,6 +33,10 @@ void deleteLastParent(ListParent &L, adrParent &p){
         L.last = p -> prev;
         L.last -> next = nullptr;
         p -> prev = nullptr;
+    }
+
+    if (p != nullptr){
+        deleteAllChild(p);
     }
 }
 
@@ -46,6 +54,10 @@ void deleteAfterParent(ListParent &L, adrParent prec, adrParent &p){
         }
         p -> next = nullptr;
         p -> prev = nullptr;
+    }
+
+    if (p != nullptr){
+        deleteAllChild(p);
     }
 }
 
@@ -102,8 +114,8 @@ adrChild createChild(string id, string jabatan, string nama, string gender, int 
 }
 
 void insertFirstChild(adrParent p, adrChild q){
-    if(p == nullptr || p -> firstChild == nullptr){
-        p -> firstChild = q;
+    if(p == nullptr || q == nullptr){
+        return;
     } else {
         q -> next = p -> firstChild;
         p -> firstChild = q;
@@ -111,8 +123,8 @@ void insertFirstChild(adrParent p, adrChild q){
 }
 
 void insertLastChild(adrParent p, adrChild q){
-    if(p == nullptr || p -> firstChild == nullptr){
-        p -> firstChild = q;
+    if(p == nullptr || q == nullptr){
+        return; 
     } else {
         adrChild c = p -> firstChild;
         while (c -> next != nullptr){
@@ -124,8 +136,8 @@ void insertLastChild(adrParent p, adrChild q){
 }
 
 void insertAfterChild(adrParent p, adrChild prec, adrChild q){
-    if(p == nullptr || p -> firstChild == nullptr){
-        p -> firstChild = q;
+    if(p == nullptr || prec == nullptr || q == nullptr){
+        return;
     } else {
         q -> next = prec -> next;
         prec -> next = q;
@@ -149,20 +161,42 @@ adrChild findChild(adrParent p, string id) {
     return nullptr;
 }
 
-int promosiChild(ListParent &L, string idChild, string jabatanBaru) {
+int promosiKeParent(ListParent &L, string idChild, string jabatanBaru) {
     adrParent p = findAtasan(L, idChild);
-
-    if (p == nullptr) {
+    if (p == nullptr){
         return 0;
     }
 
-    adrChild q = findChild(p, idChild);
+    adrChild q = nullptr;
+    if (p->firstChild->info.id == idChild) {
+        deleteFirstChild(p, q);
+    } else {
+        adrChild prec = p->firstChild;
+        while (prec->next != nullptr && prec->next->info.id != idChild) {
+            prec = prec->next;
+        }
+        if (prec->next != nullptr) {
+            deleteAfterChild(p, prec, q);
+        }
+    }
 
-    if (q == nullptr) {
+    if (q == nullptr){
         return 0;
     }
 
-    q->info.jabatan = jabatanBaru;
-
+    adrParent baru = createParent(q->info.id, jabatanBaru, q->info.nama, q->info.gender, q->info.umur);
+    insertLastParent(L, baru);
+    delete q;
     return 1;
+}
+
+void deleteAllChild(adrParent p){
+    if (p == nullptr) {
+        return;
+    }
+    adrChild q;
+    while (p->firstChild != nullptr) {
+        deleteFirstChild(p, q);
+        delete q;
+    }
 }

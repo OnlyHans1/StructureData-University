@@ -45,4 +45,6 @@ adrParent findAtasan(ListParent L, string idChild);
 int pindahChild(ListParent &L, string idChild, string idParentBaru, string jabatanBaru);
 
 int promosiKeParent(ListParent &L, string idChild, string jabatanBaru);
+
+void deleteAllChild(adrParent p);
 #endif // CHILD_H_INCLUDED

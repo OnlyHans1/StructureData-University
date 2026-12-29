@@ -74,6 +74,7 @@ void menuAdmin(ListParent &L) {
                         cout << "Penambahan Kaprodi berhasil" << endl;
                     } else {
                         cout << "Kaprodi tidak ketemu" << endl;
+                        delete p;
                     }
 
                 } else if (sub == 3) {
@@ -108,6 +109,7 @@ void menuAdmin(ListParent &L) {
 
                 if (p != nullptr) {
                     cout << "Terhapus: " << p->info.nama << endl;
+                    delete p; 
                 } else if (L.first == nullptr) {
                     cout << "List Kosong" << endl;
                 } else {
@@ -173,6 +175,7 @@ void menuAdmin(ListParent &L) {
                         cout << "Penambahan Dosen berhasil" << endl;
                     } else {
                         cout << "Dosen tidak ketemu" << endl;
+                        delete q;
                     }
                 } else if (sub == 3) {
                     insertLastChild(p, q);
@@ -221,6 +224,9 @@ void menuAdmin(ListParent &L) {
 
                 if (q != nullptr) {
                     cout << "Terhapus: " << q->info.nama << endl;
+                    delete q;
+                } else {
+                    cout << "Tidak ada dosen yang terhapus" << endl;
                 }
                 break;
 

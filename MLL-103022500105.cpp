@@ -127,7 +127,14 @@ void deleteAfterChild(adrParent p, adrChild prec, adrChild &q){
 }
 
 void printChild(adrParent p){
+    if (p == nullptr){
+        return;
+    }
     adrChild q = p->firstChild;
+    if (q == nullptr) {
+        cout << "  (Belum ada dosen)" << endl;
+        return;
+    }
     while (q != nullptr) {
         cout << "  - ";
         cout << q->info.id << " | " << q->info.nama << " | " << q->info.jabatan
@@ -135,6 +142,7 @@ void printChild(adrParent p){
         q = q->next;
     }
 }
+
 
 //Fungsi Unik
 adrParent findAtasan(ListParent L, string idChild){
@@ -174,48 +182,12 @@ int pindahChild(ListParent &L, string idChild, string idParentBaru, string jabat
         }
     }
 
-    if (q == nullptr) {
-        return 0;
-    }
-
-    q ->info.jabatan = jabatanBaru;
-    if (parentBaru -> firstChild == nullptr) {
-        parentBaru -> firstChild = q;
-    } else {
-        adrChild s = parentBaru->firstChild;
-        while (s -> next != nullptr) {
-            s = s -> next;
-        }
-        s -> next = q;
-    }
-    return 1;
-}
-
-int promosiKeParent(ListParent &L, string idChild, string jabatanBaru) {
-    adrParent p = findAtasan(L, idChild);
-    if (p == nullptr){
-        return 0;
-    }
-
-    adrChild q = nullptr;
-    if (p->firstChild->info.id == idChild) {
-        deleteFirstChild(p, q);
-    } else {
-        adrChild prec = p->firstChild;
-        while (prec->next != nullptr && prec->next->info.id != idChild) {
-            prec = prec->next;
-        }
-        if (prec->next != nullptr) {
-            deleteAfterChild(p, prec, q);
-        }
-    }
-
     if (q == nullptr){
         return 0;
     }
 
-    adrParent baru = createParent(q->info.id, jabatanBaru, q->info.nama, q->info.gender, q->info.umur);
-    insertLastParent(L, baru);
-    delete q;
+    q -> info.jabatan = jabatanBaru;
+    insertLastChild(parentBaru, q);
+
     return 1;
 }

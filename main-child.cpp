@@ -25,7 +25,7 @@ void menuUser(ListParent &L) {
         switch (pil) {
             case 1:
                 if (L.first == nullptr){
-                    cout << "List Kosong";
+                    cout << "List Kosong" << endl;
                 } else {
                     printAll(L);
                 }
@@ -33,7 +33,7 @@ void menuUser(ListParent &L) {
 
             case 2:
                 if (L.first == nullptr){
-                    cout << "List Kaprodi Kosong";
+                    cout << "List Kaprodi Kosong" << endl;
                 } else {
                     printParent(L);
                 }
@@ -44,12 +44,12 @@ void menuUser(ListParent &L) {
                 cin >> idP;
 
                 p = findParent(L, idP);
-                if (p != nullptr) {
-                    printChild(p);
+                if (p == nullptr) {
+                   cout << "Kaprodi tidak ketemu" << endl;
                 } else if (p -> firstChild == nullptr) {
                     cout << "Tidak ada bawahan" << endl;
                 } else {
-                    cout << "Kaprodi tidak ketemu" << endl;
+                    printChild(p);
                 }
                 break;
 

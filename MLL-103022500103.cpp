@@ -124,14 +124,17 @@ void insertFirstChild(adrParent p, adrChild q){
 
 void insertLastChild(adrParent p, adrChild q){
     if(p == nullptr || q == nullptr){
-        return; 
+        return;
+    }
+    q -> next = nullptr;
+    if(p -> firstChild == nullptr){
+        p -> firstChild = q;
     } else {
         adrChild c = p -> firstChild;
         while (c -> next != nullptr){
             c = c -> next;
         }
         c -> next = q;
-        q -> next = nullptr;
     }
 }
 
